@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://b1ffcjchjbsnb" path="res://sprite_frames/Imp_death.png" id="3_gp4s5"]
 [ext_resource type="Texture2D" uid="uid://6x277e3sw7lm" path="res://sprite_frames/Imps_walk.png" id="4_gdl1p"]
 [ext_resource type="AudioStream" uid="uid://stm7lly51ha" path="res://sounds/chort_dead.wav" id="5_gp4s5"]
+[ext_resource type="Texture2D" uid="uid://iiqalry5qjbv" path="res://sprites/placeholder_health_bar_under.png" id="6_yce20"]
+[ext_resource type="Texture2D" uid="uid://cc6k0k2wtjbs8" path="res://sprites/placeholder_health_bar_over.png" id="7_fttm7"]
+[ext_resource type="Texture2D" uid="uid://c6oveihwg8how" path="res://sprites/placeholder_health_bar_progress.png" id="8_akk5r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v8ewj"]
 atlas = ExtResource("2_jlss8")
@@ -171,6 +174,7 @@ size = Vector2(32, 32)
 collision_layer = 5
 collision_mask = 7
 script = ExtResource("1_1cbnp")
+max_health = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1054753369]
 sprite_frames = SubResource("SpriteFrames_fynom")
@@ -181,5 +185,21 @@ shape = SubResource("RectangleShape2D_vaugr")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1844114971]
 stream = ExtResource("5_gp4s5")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=954332619]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -30.0
+offset_right = 8.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 3.0
+texture_under = ExtResource("6_yce20")
+texture_over = ExtResource("7_fttm7")
+texture_progress = ExtResource("8_akk5r")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

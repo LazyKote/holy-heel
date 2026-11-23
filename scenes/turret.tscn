@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bicsa48de0274" path="res://scripts/turret.gd" id="1_el7wl"]
 [ext_resource type="Texture2D" uid="uid://cceye31n0qqdr" path="res://sprite_frames/Turret_shot.png" id="2_el7wl"]
+[ext_resource type="Texture2D" uid="uid://bg7ubgkc4n0nv" path="res://sprites/Turret_shot-0x0-32x32.png" id="3_485p4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ee4q0"]
 size = Vector2(30, 14)
@@ -81,6 +82,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1fp22"]
 size = Vector2(58, 48)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7c6ue"]
+size = Vector2(26, 10)
+
 [node name="Turret" type="Node2D" unique_id=228785809]
 script = ExtResource("1_el7wl")
 
@@ -103,6 +107,16 @@ shape = SubResource("RectangleShape2D_1fp22")
 [node name="Timer" type="Timer" parent="." unique_id=1207044858]
 
 [node name="Shot" type="AudioStreamPlayer2D" parent="." unique_id=1429859295]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1451346886]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1786099072]
+position = Vector2(0, 1)
+texture = ExtResource("3_485p4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1868091539]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_7c6ue")
 
 [connection signal="area_entered" from="TurretTargetArea" to="." method="_on_turret_target_area_area_entered"]
 [connection signal="area_exited" from="TurretTargetArea" to="." method="_on_turret_target_area_area_exited"]

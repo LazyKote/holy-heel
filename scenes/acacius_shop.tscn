@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cfrgwvulnf6i3"]
+
+[ext_resource type="StyleBox" uid="uid://24kv3n6eiefd" path="res://style_box_flat.tres" id="1_an3tw"]
+[ext_resource type="FontFile" uid="uid://bmkwkd0h27d1v" path="res://fonts/Jacquard12-Regular.ttf" id="2_0g2b5"]
+[ext_resource type="Texture2D" uid="uid://vu176k8ee63x" path="res://sprites/placeholder_cross.png" id="3_0g2b5"]
+[ext_resource type="FontFile" uid="uid://bg8kcvhcxfjce" path="res://fonts/DungeonFont.ttf" id="3_vigok"]
+
+[node name="AcaciusShop" type="Control" unique_id=691840977]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=214863396]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_an3tw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=2110288956]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=147433501]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ShopLabel" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1975254449]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(0.8509804, 0.7254902, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("2_0g2b5")
+theme_override_font_sizes/font_size = 14
+text = "Shop"
+
+[node name="TextureButton" type="TextureButton" parent="Panel/VBoxContainer/HBoxContainer" unique_id=172544002]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture_normal = ExtResource("3_0g2b5")
+stretch_mode = 0
+
+[node name="TurretBuyngLabel" type="Label" parent="Panel/VBoxContainer" unique_id=1588047831]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8509804, 0.7254902, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("3_vigok")
+theme_override_font_sizes/font_size = 8
+text = "Buy turret"
+
+[node name="TurretBuyGrid" type="GridContainer" parent="Panel/VBoxContainer" unique_id=301811452]
+layout_mode = 2
+
+[node name="TurretLeftCenter" type="TextureButton" parent="Panel/VBoxContainer/TurretBuyGrid" unique_id=1544341344]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2

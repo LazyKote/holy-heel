@@ -68,3 +68,9 @@ func how_much_money():
 func subtract_money(money_subtracted):
 	money -= money_subtracted
 	game_ui.money_label_update(money)
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEvent:
+		if Input.is_action_just_pressed("Test"):
+			money +=10
+			game_ui.money_label_update(money)

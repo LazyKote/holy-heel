@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bactgk25jhmak"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1fp22"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ee4q0"]
+
+[node name="Spikes" type="Node2D" unique_id=213194548]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=271112852]
+sprite_frames = SubResource("SpriteFrames_1fp22")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=337694184]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1457691223]
+shape = SubResource("RectangleShape2D_ee4q0")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=455244487]

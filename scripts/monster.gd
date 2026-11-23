@@ -2,16 +2,20 @@ class_name Monster extends Area2D
 
 @onready var anim = $AnimatedSprite2D
 @onready var death_sound = $AudioStreamPlayer2D
+@onready var health_bar = $HealthBar
 
 signal attack
 signal monster_died
 
-@export var health = 3
+@export var max_health : int
+var health : int
 var is_dead: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	health = max_health
+	health_bar.max_value = max_health
+	health_bar.value = max_health
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -38,12 +42,14 @@ func monster_got_hit():
 	if is_dead:
 		return
 	health -=1
+	health_bar.value -=1
 	anim.play("attack")
 	if health <=0:
 		monster_diying()
 
 func monster_diying():
 	is_dead = true
+	health_bar.visible = false
 	death_sound.play()
 	emit_signal("monster_died")
 	anim.play("death")

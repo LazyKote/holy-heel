@@ -12,8 +12,8 @@
 [ext_resource type="Script" uid="uid://c0fvhthfwjut3" path="res://scripts/heel_of_akakiy.gd" id="9_85g3d"]
 [ext_resource type="AudioStream" uid="uid://ba5hayonyjai6" path="res://sounds/heel_damage.wav" id="9_a8y0u"]
 [ext_resource type="Script" uid="uid://chhvv82lc7b1a" path="res://scripts/spot_for_turret.gd" id="9_choun"]
-[ext_resource type="Texture2D" uid="uid://bg7ubgkc4n0nv" path="res://sprites/Turret_shot-0x0-32x32.png" id="11_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://ckhiwqa6tmaq0" path="res://sprite_frames/nothing.png" id="13_trceg"]
+[ext_resource type="Texture2D" uid="uid://vu176k8ee63x" path="res://sprites/placeholder_cross.png" id="14_jbj1t"]
 [ext_resource type="AudioStream" uid="uid://ckfctbd0ss6jk" path="res://sounds/The rising of holy Akaky2.mp3" id="15_jkv2x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a8y0u"]
@@ -477,6 +477,9 @@ point_count = 2
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ee4q0"]
 size = Vector2(46, 44)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1fp22"]
+size = Vector2(20, 118)
+
 [node name="Node2D" type="Node2D" unique_id=281081384]
 
 [node name="MainUI" parent="." unique_id=1227034133 instance=ExtResource("1_eb6dy")]
@@ -489,7 +492,7 @@ script = ExtResource("2_85g3d")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1352337129]
 position = Vector2(-115, -7)
-tile_map_data = PackedByteArray("AAD+//7/AAAAAAAAAAAAAPz/AAAAAAAAAAAGAP7/AAAAAAAAAADz//7/AAAAAAAAAAACAPT/AAAAAAAAAAASAAAAAAAAAAAAAAADAAoAAAAAAAAAAAACAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAASAP7/AAAAAAAAAAASAP//AAAAAAAAAAASAAEAAAAAAAAAAAAEAPT/AAAAAAAAAAADAPT/AAAAAAAAAADz////AAAAAAAAAADz/wAAAAAAAAAAAADz/wEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAADAAAAAAAAAAAAAAACAAAAAAAAAAAAAAACAP//AAAAAAAAAAADAP//AAAAAAAAAAD3//7/AAAAAAAAAAD3/wEAAAAAAAAAAAAPAP7/AAAAAAAAAAAPAAEAAAAAAAAAAAAAAPb/AAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AADz//7/AAAAAAAAAAACAPT/AAAAAAAAAAASAAAAAAAAAAAAAAADAAoAAAAAAAAAAAACAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAASAP7/AAAAAAAAAAASAP//AAAAAAAAAAASAAEAAAAAAAAAAAAEAPT/AAAAAAAAAAADAPT/AAAAAAAAAADz////AAAAAAAAAADz/wAAAAAAAAAAAADz/wEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAADAAAAAAAAAAAAAAACAAAAAAAAAAAAAAACAP//AAAAAAAAAAADAP//AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_7u1v3")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=621582356]
@@ -553,9 +556,6 @@ curve = SubResource("Curve2D_tipki")
 position = Vector2(-18, -105)
 curve = SubResource("Curve2D_85g3d")
 
-[node name="Player" parent="." unique_id=580058509 groups=["player"] instance=ExtResource("1_o5qli")]
-position = Vector2(45, 59)
-
 [node name="SpotForTurret" type="Area2D" parent="." unique_id=2053236592 node_paths=PackedStringArray("wave_manager")]
 position = Vector2(93, -55)
 script = ExtResource("9_choun")
@@ -565,7 +565,7 @@ wave_manager = NodePath("../WavesManager")
 shape = SubResource("RectangleShape2D_ee4q0")
 
 [node name="Sprite2D" type="Sprite2D" parent="SpotForTurret" unique_id=1728407299]
-texture = ExtResource("11_ya4ey")
+texture = ExtResource("14_jbj1t")
 
 [node name="SpotForTurret2" type="Area2D" parent="." unique_id=240799955 node_paths=PackedStringArray("wave_manager")]
 position = Vector2(-162, -55)
@@ -576,7 +576,7 @@ wave_manager = NodePath("../WavesManager")
 shape = SubResource("RectangleShape2D_ee4q0")
 
 [node name="Sprite2D" type="Sprite2D" parent="SpotForTurret2" unique_id=1506616324]
-texture = ExtResource("11_ya4ey")
+texture = ExtResource("14_jbj1t")
 
 [node name="SpotForTurret3" type="Area2D" parent="." unique_id=351911984 node_paths=PackedStringArray("wave_manager")]
 position = Vector2(-99, -119)
@@ -588,7 +588,7 @@ wave_manager = NodePath("../WavesManager")
 shape = SubResource("RectangleShape2D_ee4q0")
 
 [node name="Sprite2D" type="Sprite2D" parent="SpotForTurret3" unique_id=1634404599]
-texture = ExtResource("11_ya4ey")
+texture = ExtResource("14_jbj1t")
 
 [node name="SpotForTurret4" type="Area2D" parent="." unique_id=384095232 node_paths=PackedStringArray("wave_manager")]
 position = Vector2(-386, -55)
@@ -600,7 +600,7 @@ wave_manager = NodePath("../WavesManager")
 shape = SubResource("RectangleShape2D_ee4q0")
 
 [node name="Sprite2D" type="Sprite2D" parent="SpotForTurret4" unique_id=1898419180]
-texture = ExtResource("11_ya4ey")
+texture = ExtResource("14_jbj1t")
 
 [node name="SpotForTurret5" type="Area2D" parent="." unique_id=708573418 node_paths=PackedStringArray("wave_manager")]
 position = Vector2(381, -55)
@@ -611,7 +611,7 @@ wave_manager = NodePath("../WavesManager")
 shape = SubResource("RectangleShape2D_ee4q0")
 
 [node name="Sprite2D" type="Sprite2D" parent="SpotForTurret5" unique_id=391387890]
-texture = ExtResource("11_ya4ey")
+texture = ExtResource("14_jbj1t")
 
 [node name="SpotForTurret6" type="Area2D" parent="." unique_id=961156735 node_paths=PackedStringArray("wave_manager")]
 position = Vector2(-100, -311)
@@ -624,7 +624,7 @@ wave_manager = NodePath("../WavesManager")
 shape = SubResource("RectangleShape2D_ee4q0")
 
 [node name="Sprite2D" type="Sprite2D" parent="SpotForTurret6" unique_id=978566539]
-texture = ExtResource("11_ya4ey")
+texture = ExtResource("14_jbj1t")
 
 [node name="SpotForTurret7" type="Area2D" parent="." unique_id=526463689 node_paths=PackedStringArray("wave_manager")]
 position = Vector2(-387, 42)
@@ -636,7 +636,7 @@ wave_manager = NodePath("../WavesManager")
 shape = SubResource("RectangleShape2D_ee4q0")
 
 [node name="Sprite2D" type="Sprite2D" parent="SpotForTurret7" unique_id=1420583837]
-texture = ExtResource("11_ya4ey")
+texture = ExtResource("14_jbj1t")
 
 [node name="SpotForTurret8" type="Area2D" parent="." unique_id=234456215 node_paths=PackedStringArray("wave_manager")]
 position = Vector2(381, 42)
@@ -648,7 +648,16 @@ wave_manager = NodePath("../WavesManager")
 shape = SubResource("RectangleShape2D_ee4q0")
 
 [node name="Sprite2D" type="Sprite2D" parent="SpotForTurret8" unique_id=2125803511]
-texture = ExtResource("11_ya4ey")
+texture = ExtResource("14_jbj1t")
+
+[node name="SpotForSpikes" type="Area2D" parent="." unique_id=1126010416]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpotForSpikes" unique_id=863769087]
+position = Vector2(-452, -5)
+shape = SubResource("RectangleShape2D_1fp22")
+
+[node name="Player" parent="." unique_id=580058509 groups=["player"] instance=ExtResource("1_o5qli")]
+position = Vector2(45, 59)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=891311417]
 stream = ExtResource("15_jkv2x")
