@@ -18,3 +18,7 @@ func wave_counter_update(wave_number):
 
 func money_label_update(money_number):
 	money_label.text = str(money_number)
+
+
+func _on_shop_area_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.

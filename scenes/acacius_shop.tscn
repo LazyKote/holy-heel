@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://cfrgwvulnf6i3"]
 
 [ext_resource type="StyleBox" uid="uid://24kv3n6eiefd" path="res://style_box_flat.tres" id="1_an3tw"]
+[ext_resource type="Script" uid="uid://brvryvl52u1vu" path="res://scripts/acacius_shop.gd" id="1_vigok"]
 [ext_resource type="FontFile" uid="uid://bmkwkd0h27d1v" path="res://fonts/Jacquard12-Regular.ttf" id="2_0g2b5"]
-[ext_resource type="Texture2D" uid="uid://vu176k8ee63x" path="res://sprites/placeholder_cross.png" id="3_0g2b5"]
 [ext_resource type="FontFile" uid="uid://bg8kcvhcxfjce" path="res://fonts/DungeonFont.ttf" id="3_vigok"]
+[ext_resource type="PackedScene" uid="uid://dmvyoaupgeuk2" path="res://scenes/acacius_shop_turret_button.tscn" id="5_vigok"]
 
-[node name="AcaciusShop" type="Control" unique_id=691840977]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ee4q0"]
+bg_color = Color(0, 0.015686275, 0.07058824, 1)
+
+[node name="AcaciusShop" type="Control" unique_id=691840977 node_paths=PackedStringArray("buttons_array")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -14,30 +18,31 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vigok")
+buttons_array = [NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/Control2"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/Control"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel2")]
 
 [node name="Panel" type="Panel" parent="." unique_id=214863396]
-custom_minimum_size = Vector2(150, 100)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 0
+offset_left = -100.0
+offset_top = -75.0
+offset_right = 100.0
+offset_bottom = 75.0
 theme_override_styles/panel = ExtResource("1_an3tw")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=2110288956]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1087037112]
+custom_minimum_size = Vector2(200, 211.29)
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 150.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=147433501]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ScrollContainer" unique_id=2110288956]
 layout_mode = 2
-size_flags_vertical = 4
 
-[node name="ShopLabel" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1975254449]
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/ScrollContainer/VBoxContainer" unique_id=147433501]
+layout_mode = 2
+
+[node name="ShopLabel" type="Label" parent="Panel/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1975254449]
 layout_mode = 2
 size_flags_horizontal = 6
 theme_override_colors/font_color = Color(0.8509804, 0.7254902, 0.50980395, 1)
@@ -45,24 +50,74 @@ theme_override_fonts/font = ExtResource("2_0g2b5")
 theme_override_font_sizes/font_size = 14
 text = "Shop"
 
-[node name="TextureButton" type="TextureButton" parent="Panel/VBoxContainer/HBoxContainer" unique_id=172544002]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1795188904]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-texture_normal = ExtResource("3_0g2b5")
-stretch_mode = 0
+theme_override_constants/margin_right = 5
 
-[node name="TurretBuyngLabel" type="Label" parent="Panel/VBoxContainer" unique_id=1588047831]
+[node name="ButtonClose" type="Button" parent="Panel/ScrollContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1278252999]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.8509804, 0.7254902, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("3_vigok")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_ee4q0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ee4q0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ee4q0")
+text = "x"
+
+[node name="TurretBuyngLabel" type="Label" parent="Panel/ScrollContainer/VBoxContainer" unique_id=1588047831]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.8509804, 0.7254902, 0.50980395, 1)
 theme_override_fonts/font = ExtResource("3_vigok")
-theme_override_font_sizes/font_size = 8
-text = "Buy turret"
+theme_override_font_sizes/font_size = 10
+text = "Buy and upgrade turret"
 
-[node name="TurretBuyGrid" type="GridContainer" parent="Panel/VBoxContainer" unique_id=301811452]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ScrollContainer/VBoxContainer" unique_id=1209686029]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TurretBuyGrid" type="GridContainer" parent="Panel/ScrollContainer/VBoxContainer/MarginContainer" unique_id=301811452]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 5
+columns = 4
+
+[node name="Control2" parent="Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid" unique_id=1926729588 instance=ExtResource("5_vigok")]
 layout_mode = 2
 
-[node name="TurretLeftCenter" type="TextureButton" parent="Panel/VBoxContainer/TurretBuyGrid" unique_id=1544341344]
-custom_minimum_size = Vector2(16, 16)
+[node name="Control" parent="Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid" unique_id=230776954 instance=ExtResource("5_vigok")]
 layout_mode = 2
+
+[node name="TurretLeftCenterPanel" parent="Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid" unique_id=869981618 instance=ExtResource("5_vigok")]
+layout_mode = 2
+
+[node name="TurretLeftCenterPanel2" parent="Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid" unique_id=1749865734 instance=ExtResource("5_vigok")]
+layout_mode = 2
+
+[node name="TurretLeftCenterPanel3" parent="Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid" unique_id=1917584737 instance=ExtResource("5_vigok")]
+layout_mode = 2
+
+[node name="TurretLeftCenterPanel4" parent="Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid" unique_id=1180638469 instance=ExtResource("5_vigok")]
+layout_mode = 2
+
+[node name="TurretLeftCenterPanel5" parent="Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid" unique_id=1849881761 instance=ExtResource("5_vigok")]
+layout_mode = 2
+
+[node name="TurretLeftCenterPanel6" parent="Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid" unique_id=529412693 instance=ExtResource("5_vigok")]
+layout_mode = 2
+
+[node name="SpikesLabel" type="Label" parent="Panel/ScrollContainer/VBoxContainer" unique_id=830831937]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8509804, 0.7254902, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("3_vigok")
+theme_override_font_sizes/font_size = 10
+text = "Buy spikes"
+
+[connection signal="pressed" from="Panel/ScrollContainer/VBoxContainer/HBoxContainer/MarginContainer/ButtonClose" to="." method="_on_button_close_pressed"]

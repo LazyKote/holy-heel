@@ -17,7 +17,6 @@ func _ready() -> void:
 	health_bar.max_value = max_health
 	health_bar.value = max_health
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -34,15 +33,16 @@ func _on_body_entered(body: Node2D) -> void:
 		body.kill()
 	
 	if body.is_in_group("bullet"):
-		monster_got_hit()
+		var damage_taken = body.damage
+		monster_got_hit(damage_taken)
 		body.queue_free()
 
 
-func monster_got_hit():
+func monster_got_hit(damage):
 	if is_dead:
 		return
-	health -=1
-	health_bar.value -=1
+	health -=damage
+	health_bar.value -=damage
 	anim.play("attack")
 	if health <=0:
 		monster_diying()

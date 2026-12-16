@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dmvyoaupgeuk2"]
+
+[ext_resource type="Texture2D" uid="uid://c830e52fbkuxm" path="res://sprites/Banner.png" id="1_g2yvq"]
+[ext_resource type="Script" uid="uid://4hfkclrhi1bk" path="res://scenes/acacius_shop_turret_button.gd" id="1_qdr02"]
+[ext_resource type="FontFile" uid="uid://bg8kcvhcxfjce" path="res://fonts/DungeonFont.ttf" id="2_qrnmb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q3bfs"]
+bg_color = Color(0, 0.015686275, 0.07058824, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8509804, 0.7254902, 0.50980395, 1)
+corner_detail = 1
+
+[node name="TurretLeftCenterPanel" type="PanelContainer" unique_id=869981618]
+anchors_preset = -1
+anchor_left = 0.45520833
+anchor_top = 0.40555555
+anchor_right = 0.54479164
+anchor_bottom = 0.59444445
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_q3bfs")
+script = ExtResource("1_qdr02")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=932644140]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=155161872]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="TurretLeftCenter" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=775308664]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("1_g2yvq")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1982270213]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8509804, 0.7254902, 0.50980395, 1)
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = ExtResource("2_qrnmb")
+theme_override_font_sizes/font_size = 9
+text = "Left center
+turret"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/TurretLeftCenter" to="." method="_on_turret_left_center_pressed"]
