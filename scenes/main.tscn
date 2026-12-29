@@ -680,7 +680,7 @@ offset_right = -9.0
 offset_bottom = 12.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-turrets_spots_array = [NodePath("../../SpotForTurretLeftCenter"), NodePath("../../SpotForTurretRightCenter"), NodePath("../../SpotForTurretUpCenter"), NodePath("../../SpotForTurretLeftUp")]
+turrets_spots_array = [NodePath("../../SpotForTurretLeftCenter"), NodePath("../../SpotForTurretRightCenter"), NodePath("../../SpotForTurretUpCenter"), NodePath("../../SpotForTurretLeftUp"), NodePath("../../SpotForTurretRightUp"), NodePath("../../SpotForTurretUpLeft"), NodePath("../../SpotForTurretLeftDown"), NodePath("../../SpotForTurretRightDown")]
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=891311417]
 stream = ExtResource("15_jkv2x")

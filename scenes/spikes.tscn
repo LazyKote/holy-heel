@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://bactgk25jhmak"]
 
+[ext_resource type="Script" uid="uid://c1u82oaduesyo" path="res://scenes/spikes.gd" id="1_5pg7g"]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_1fp22"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ee4q0"]
 
 [node name="Spikes" type="Node2D" unique_id=213194548]
+script = ExtResource("1_5pg7g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=271112852]
 sprite_frames = SubResource("SpriteFrames_1fp22")
@@ -15,3 +18,5 @@ sprite_frames = SubResource("SpriteFrames_1fp22")
 shape = SubResource("RectangleShape2D_ee4q0")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=455244487]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -19,7 +19,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vigok")
-buttons_array = [NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/Control2"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/Control"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel2")]
+buttons_array = [NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/Control2"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/Control"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel2"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel3"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel4"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel5"), NodePath("Panel/ScrollContainer/VBoxContainer/MarginContainer/TurretBuyGrid/TurretLeftCenterPanel6")]
 
 [node name="Panel" type="Panel" parent="." unique_id=214863396]
 custom_minimum_size = Vector2(200, 150)
@@ -31,7 +31,7 @@ offset_bottom = 75.0
 theme_override_styles/panel = ExtResource("1_an3tw")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1087037112]
-custom_minimum_size = Vector2(200, 211.29)
+custom_minimum_size = Vector2(200, 150)
 layout_mode = 0
 offset_right = 200.0
 offset_bottom = 150.0
